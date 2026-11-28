@@ -1,0 +1,73 @@
+/* Themes: Washi (the default, light) and Banknote (dark). Each block overrides the base tokens in app.css
+   for <html data-theme="...">. The background art sits on body::before, a fixed layer under the opaque cards.
+   server.py writes the saved theme (setting ui_theme) into the page; the sidebar switch changes it. */
+
+body::before { content: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::after { content: none; position: fixed; z-index: -1; pointer-events: none; }
+
+/* Washi: Japanese paper with a faint seigaiha wave, an indigo rail and vermilion action. ------------------ */
+[data-theme="washi"] {
+  color-scheme: light;
+  --bg: #f4efe6; --surface-1: #fbf8f2; --surface-2: #f1ebe0; --surface-3: #e6ddcd;
+  --line: #e2d9c9; --line-strong: #cdbfa8;
+  --text-primary: #1f2433; --text-secondary: #464b5a; --text-muted: #80808a;
+  --accent: #2b4a7e; --accent-ink: #2b4a7e;
+  --series-1: #2b4a7e; --series-2: #c8452c; --series-3: #4f7d4a; --series-4: #b58a1f;
+  --series-5: #8e4585; --series-6: #2e7d6b; --series-7: #8a93b3; --series-8: #c76b7e;
+  --up: #2e7d6b; --down: #c0392b; --good: #3f7d3a; --warning: #b58a1f; --serious: #c8642c; --critical: #b8322a;
+  --radius: 3px; --radius-sm: 3px;
+  --font-display: "Yu Mincho", "Georgia", serif; --font-head: "Yu Mincho", serif; --font-num: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  --rail-bg: #1f2f4f; --rail-ink: #c9cfdf; --rail-ink-strong: #fbf8f2;
+  --rail-hover: #ffffff12; --rail-on: #ffffff1c; --rail-line: #ffffff1c;
+  --hero-bg: linear-gradient(180deg, #fbf8f2 0 60%, #f6ece6); --hero-line: #e3c9bf;
+  --primary: #c8452c; --primary-hover: #b33b24; --primary-line: #b33b24; --primary-ink: #fff;
+  --focus-ring: #2b4a7e2e; --selection: #c8452c33;
+  --done-bg: #e9f1e6; --done-line: #a9c7a2; --proposal-bg: #eceef6; --proposal-line: #c3c9de;
+  --tip-bg: #fbf8f2; --shadow: #1f243333; --scrim: #1f243366;
+  --banner-bg: #f8e8dc; --banner-line: #e1b39a; --banner-ink: #82361f; --err-line: #e0a39a; --err-ink: #9b2a20;
+  --card-shadow: 0 1px 2px #1f24330d;
+}
+[data-theme="washi"] body { background-color: var(--bg); }
+[data-theme="washi"] body::before { content: ""; opacity: .07;
+  --p: #f4efe6; --i: #2b4a7e;
+  background-color: var(--p);
+  background-image:
+    radial-gradient(circle at 100% 150%, var(--p) 24%, var(--i) 24% 28%, var(--p) 28% 36%, var(--i) 36% 40%, transparent 40%),
+    radial-gradient(circle at 0 150%, var(--p) 24%, var(--i) 24% 28%, var(--p) 28% 36%, var(--i) 36% 40%, transparent 40%),
+    radial-gradient(circle at 50% 100%, var(--i) 10%, var(--p) 10% 23%, var(--i) 23% 30%, var(--p) 30% 43%, var(--i) 43% 50%, var(--p) 50% 63%, var(--i) 63% 71%, transparent 71%),
+    radial-gradient(circle at 100% 50%, var(--i) 5%, var(--p) 5% 15%, var(--i) 15% 20%, var(--p) 20% 29%, var(--i) 29% 34%, var(--p) 34% 44%, var(--i) 44% 49%, transparent 49%),
+    radial-gradient(circle at 0 50%, var(--i) 5%, var(--p) 5% 15%, var(--i) 15% 20%, var(--p) 20% 29%, var(--i) 29% 34%, var(--p) 34% 44%, var(--i) 44% 49%, transparent 49%);
+  background-size: 120px 60px; }
+[data-theme="washi"] body::after { content: ""; width: 520px; height: 520px; right: -140px; top: -170px; border-radius: 50%;
+  background: radial-gradient(circle, #c8452c1f 0 60%, transparent 61%); }
+[data-theme="washi"] .page-head h1, [data-theme="washi"] .tk-head h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: .02em; }
+[data-theme="washi"] .page-head h1 { font-size: 27px; }
+[data-theme="washi"] .card h2 { font-weight: 600; }
+[data-theme="washi"] .tile.main { border-left: 3px solid #c8452c; }
+
+/* Banknote: engraved money. Guilloche rosettes, deep note green, gold and cream, a certificate border. ----- */
+[data-theme="banknote"] {
+  --bg: #0b1915; --surface-1: #10221c; --surface-2: #162c25; --surface-3: #1f3a30;
+  --line: #22392f; --line-strong: #335244;
+  --text-primary: #f1ead6; --text-secondary: #cbc2a5; --text-muted: #8d9884;
+  --accent: #c9b070; --accent-ink: #dcc488;
+  --series-1: #c9b070; --series-2: #7cc5a0; --series-3: #8fb4d9; --series-4: #e0866a;
+  --series-5: #c595c9; --series-6: #a7c66a; --series-7: #9aa7b8; --series-8: #e6a95b;
+  --up: #7cc58f; --down: #e07a6a; --good: #7cc58f; --warning: #e6c45b; --serious: #e69a5b; --critical: #e0705f;
+  --radius: 6px; --radius-sm: 4px;
+  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif; --font-head: "Palatino Linotype", serif; --font-num: "Palatino Linotype", serif;
+  --rail-bg: #08130f; --rail-ink: #b9b193; --rail-ink-strong: #f1ead6; --rail-hover: #c9b07012; --rail-on: #c9b07021; --rail-line: #1b2e27;
+  --hero-bg: radial-gradient(120% 140% at 0% 0%, #23402f, #10221c 70%); --hero-line: #8a7440;
+  --primary: #c9b070; --primary-hover: #dcc488; --primary-line: #dcc488; --primary-ink: #0b1915;
+  --focus-ring: #c9b07033; --selection: #c9b07044;
+  --done-bg: #14301f; --done-line: #2f6a45;
+  --head-case: uppercase; --head-track: .09em;
+}
+[data-theme="banknote"] body { background-color: var(--bg); }
+[data-theme="banknote"] body::before { content: ""; opacity: .24; background: #c9b070;
+  -webkit-mask: url("themes/guilloche.svg") center / cover no-repeat; mask: url("themes/guilloche.svg") center / cover no-repeat; }
+[data-theme="banknote"] .card h2 { font-size: 12.5px; color: var(--accent-ink); }
+[data-theme="banknote"] .tile .label { font-size: 11px; }
+[data-theme="banknote"] .tile.main { outline: 1px solid #c9b07040; outline-offset: 4px; }
+[data-theme="banknote"] .page-head h1, [data-theme="banknote"] .tk-head h1 { font-family: var(--font-display); letter-spacing: .03em; }
+[data-theme="banknote"] .page-head h1 { font-size: 28px; }

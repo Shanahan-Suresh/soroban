@@ -1,0 +1,24 @@
+<FlexQueryResponse queryName="test" type="AF">
+<FlexStatements count="1">
+<FlexStatement accountId="U0000000" fromDate="20261118" toDate="20261119" period="Last365CalendarDays" whenGenerated="20261120;100000">
+<AccountInformation accountId="U0000000" currency="USD" />
+<EquitySummaryInBase>
+<EquitySummaryByReportDateInBase accountId="U0000000" currency="USD" reportDate="20261118" cash="-5000" stock="14000" options="0" total="9500" />
+<EquitySummaryByReportDateInBase accountId="U0000000" currency="USD" reportDate="20261119" cash="-5750" stock="16000" options="-1250" total="9000" />
+</EquitySummaryInBase>
+<OpenPositions>
+<OpenPosition accountId="U0000000" currency="USD" fxRateToBase="1" assetCategory="STK" subCategory="COMMON" symbol="AMZN" description="AMAZON.COM INC" conid="3691937" isin="US0231351067" listingExchange="NASDAQ" multiplier="1" position="40" markPrice="250" costBasisPrice="150" costBasisMoney="6000" fifoPnlUnrealized="4000" openDateTime="20221010;093000" levelOfDetail="SUMMARY" />
+<OpenPosition accountId="U0000000" currency="USD" fxRateToBase="1" assetCategory="OPT" symbol="AMZN   261218C00300000" underlyingSymbol="AMZN" putCall="C" strike="300" expiry="20261218" multiplier="100" position="-1" markPrice="12.5" costBasisMoney="-900" fifoPnlUnrealized="-350" levelOfDetail="SUMMARY" />
+<OpenPosition accountId="U0000000" currency="USD" fxRateToBase="1" assetCategory="STK" subCategory="ETF" symbol="QQQ" description="INVESCO QQQ TRUST" multiplier="1" position="10" markPrice="600" costBasisMoney="5000" fifoPnlUnrealized="1000" levelOfDetail="SUMMARY" />
+<OpenPosition accountId="U0000000" currency="USD" fxRateToBase="1" assetCategory="STK" symbol="QQQ" multiplier="1" position="10" markPrice="600" levelOfDetail="LOT" />
+</OpenPositions>
+<Trades>
+<Trade accountId="U0000000" currency="USD" fxRateToBase="1" assetCategory="STK" symbol="AMZN" tradeID="111" tradeDate="20261118" buySell="BUY" quantity="5" tradePrice="248" ibCommission="-1" fifoPnlRealized="0" levelOfDetail="EXECUTION" />
+</Trades>
+<CashTransactions>
+<CashTransaction accountId="U0000000" currency="USD" fxRateToBase="1" symbol="AMZN" type="Dividends" amount="8" dateTime="20261115" transactionID="900" levelOfDetail="DETAIL" description="AMZN CASH DIVIDEND" />
+<CashTransaction accountId="-" currency="USD" fxRateToBase="1" symbol="AMZN" type="Dividends" amount="8" dateTime="20261115" levelOfDetail="SUMMARY" description="AMZN CASH DIVIDEND" />
+</CashTransactions>
+</FlexStatement>
+</FlexStatements>
+</FlexQueryResponse>
